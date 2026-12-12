@@ -60,7 +60,7 @@ When one is busy or has reached its free limit, the next one answers ([`server/l
 | 3 | OpenRouter | Gemma 4 31B, or Nemotron 3.5 Super when it is crowded |
 | 4 | BazaarLink | DeepSeek Flash |
 
-The normal search also needs Cloudflare, because it makes the vector of the question. When its free allowance is used up, a backup search by words takes over ([`server/words.js`](server/words.js)). It needs no AI, but it is weaker: on the 32 practice questions, the right article was in the first 8 results 29 times, and 32 times with the normal search. There is a limit of 200 questions a day for everybody and 15 for one visitor.
+The search itself needs Cloudflare. When its free allowance is used up, the site says so and the laws stay readable. There is a limit of 200 questions a day for everybody and 15 for one visitor.
 
 ## The laws
 
@@ -106,7 +106,7 @@ npx wrangler secret put GROQ_KEY -c server/wrangler.jsonc         # same for OPE
 
 To put the site on Vercel, import this repository and choose `site` as the root directory.
 
-To rebuild the laws, download the PDF files listed in `laws/sources.py`, then run `make_articles.py`, `embed.py`, `build.py` and `words.mjs` in `laws/`.
+To rebuild the laws, download the PDF files listed in `laws/sources.py`, then run `make_articles.py`, `embed.py` and `build.py` in `laws/`.
 
 ## Author
 

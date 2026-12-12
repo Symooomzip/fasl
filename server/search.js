@@ -20,11 +20,6 @@ const ones = (v) => { v -= (v >>> 1) & 0x55555555; v = (v & 0x33333333) + ((v >>
 export function search(s, vectors, laws, count) {
   const q = new Float32Array(SIZE);
   for (const v of vectors) { const n = Math.hypot(...v); for (let i = 0; i < SIZE; i++) q[i] += v[i] / n; }
-  return [...compare(s, q, laws, BONUS)].sort((a, b) => b[1] - a[1]).slice(0, count).map(([a]) => a);
-}
-
-/** The articles closest to one vector, with how close each one is. */
-export function compare(s, q, laws, bonus) {
   const n = Math.hypot(...q), sign = new Uint32Array(WORDS); for (let i = 0; i < SIZE; i++) { q[i] /= n; if (q[i] > 0) sign[i >> 5] |= 1 << (i & 31); }
   const liked = s.laws.map((l) => laws.includes(l)), rows = s.row.length, far = new Uint16Array(rows), tally = new Uint32Array(SIZE + 64);
   for (let r = 0, p = 0; r < rows; r++) { let d = liked[s.law[s.row[r]]] ? 0 : 34; for (let w = 0; w < WORDS; w++) d += ones(s.bits[p++] ^ sign[w]); far[r] = d; tally[d]++; }
@@ -32,7 +27,7 @@ export function compare(s, q, laws, bonus) {
   const best = new Map();
   for (let r = 0; r < rows; r++) if (far[r] <= limit) {
     let d = 0; for (let i = 0, p = r * SIZE; i < SIZE; i++) d += q[i] * s.bytes[p + i];
-    const a = s.row[r], v = d / 400 + (liked[s.law[a]] ? bonus : 0); if (!(best.get(a) >= v)) best.set(a, v);
+    const a = s.row[r], v = d / 400 + (liked[s.law[a]] ? BONUS : 0); if (!(best.get(a) >= v)) best.set(a, v);
   }
-  return best;
+  return [...best].sort((a, b) => b[1] - a[1]).slice(0, count).map(([a]) => a);
 }
