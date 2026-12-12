@@ -88,8 +88,8 @@ export const ABOUT = {
       ["Comment la réponse est vérifiée", ["Une IA reformule la question en termes juridiques, puis la recherche compare son sens à celui de plus de 5 000 articles.", "Une deuxième étape rédige la réponse à partir des huit articles les plus proches. Chaque phrase doit citer l'article, mot pour mot.", "Un programme, pas une IA, cherche la citation dans la loi et compare les chiffres. Si l'un des deux manque, la phrase est écartée."]],
     ],
     test: "L'examen", testIntro: "34 questions du quotidien en français, en arabe et en anglais, jamais utilisées pour régler Fasl, et 8 questions hors sujet. Les articles attendus ont été notés avant.",
-    rows: [["Bon article trouvé, première version du projet", 5, 34], ["Bon article trouvé, Fasl", 33, 34], ["Réponse qui cite l'article attendu, Fasl", 30, 34], ["Fasl se tait quand la loi n'est pas là", 8, 8]],
-    after: "Les erreurs de cet examen ont ensuite servi à corriger Fasl. Le score affiché est celui du premier passage.", who: "Fasl est né d'un projet d'école. Mohammed Fakir, 2026.", code: "Le code sur GitHub",
+    rows: [["Bon article trouvé", 33, 34], ["Réponse qui cite l'article attendu", 30, 34], ["Fasl se tait quand la loi n'est pas là", 8, 8]],
+    after: "Les erreurs de cet examen ont ensuite servi à corriger Fasl. Le score affiché est celui du premier passage.", who: "Mohammed Fakir, 2026.", code: "Le code sur GitHub",
   },
   ar: {
     h: "النصوص وحدودها", intro: "لا يعرف «فصل» إلا عشرة نصوص، بالصيغة المبينة. القانون الصادر بعد هذا التاريخ غير موجود هنا.", table: ["النص", "العربية", "الفرنسية"], none: "بدون ترجمة",
@@ -98,8 +98,8 @@ export const ABOUT = {
       ["كيف يتم التحقق من الجواب", ["يعيد ذكاء اصطناعي صياغة السؤال بلغة القانون، ثم يقارن البحث معناه بمعنى أكثر من 5000 مادة.", "تُكتب بعدها الإجابة انطلاقا من أقرب ثماني مواد، وكل جملة يجب أن تقتبس المادة كلمة بكلمة.", "برنامج عادي، وليس ذكاء اصطناعيا، يبحث عن الاقتباس في القانون ويقارن الأرقام. إذا غاب أحدهما حُذفت الجملة."]],
     ],
     test: "الامتحان", testIntro: "34 سؤالا من الحياة اليومية بالعربية والفرنسية والإنجليزية، لم تُستعمل لضبط «فصل»، و8 أسئلة خارج الموضوع. حُددت المواد المنتظرة مسبقا.",
-    rows: [["إيجاد المادة الصحيحة، النسخة الأولى من المشروع", 5, 34], ["إيجاد المادة الصحيحة، فصل", 33, 34], ["الجواب يقتبس المادة المنتظرة، فصل", 30, 34], ["«فصل» يسكت عندما لا يوجد نص", 8, 8]],
-    after: "استُعملت أخطاء هذا الامتحان بعد ذلك لتصحيح «فصل». النتيجة المعروضة هي نتيجة المرة الأولى.", who: "بدأ «فصل» كمشروع مدرسي. Mohammed Fakir، 2026.", code: "الشفرة على GitHub",
+    rows: [["إيجاد المادة الصحيحة", 33, 34], ["الجواب يقتبس المادة المنتظرة", 30, 34], ["«فصل» يسكت عندما لا يوجد نص", 8, 8]],
+    after: "استُعملت أخطاء هذا الامتحان بعد ذلك لتصحيح «فصل». النتيجة المعروضة هي نتيجة المرة الأولى.", who: "Mohammed Fakir، 2026.", code: "الشفرة على GitHub",
   },
   en: {
     h: "The texts and their limits", intro: "Fasl only knows ten texts, in the version shown. A law passed after that date is not here.", table: ["Text", "Arabic", "French"], none: "no translation",
@@ -108,7 +108,7 @@ export const ABOUT = {
       ["How an answer is checked", ["An AI rewrites the question in legal words, then the search compares its meaning with more than 5,000 articles.", "A second step writes the answer from the eight closest articles. Every sentence has to quote the article, word for word.", "A program, not an AI, looks for the quote in the law and compares the numbers. If one of them is missing, the sentence is thrown away."]],
     ],
     test: "The exam", testIntro: "34 everyday questions in French, Arabic and English, never used to tune Fasl, and 8 off-topic ones. The expected articles were written down before.",
-    rows: [["Right article found, first version of the project", 5, 34], ["Right article found, Fasl", 33, 34], ["Answer that quotes the expected article, Fasl", 30, 34], ["Fasl stays silent when the law is not there", 8, 8]],
-    after: "The mistakes of this exam were then used to correct Fasl. The score shown is the one of the first run.", who: "Fasl grew out of a school project. Mohammed Fakir, 2026.", code: "The code on GitHub",
+    rows: [["Right article found", 33, 34], ["Answer that quotes the expected article", 30, 34], ["Fasl stays silent when the law is not there", 8, 8]],
+    after: "The mistakes of this exam were then used to correct Fasl. The score shown is the one of the first run.", who: "Mohammed Fakir, 2026.", code: "The code on GitHub",
   },
 };

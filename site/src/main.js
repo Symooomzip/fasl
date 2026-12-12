@@ -2,7 +2,7 @@ import "@fontsource/aref-ruqaa/latin-700.css"; import "@fontsource/amiri/latin-4
 import "@fontsource-variable/shantell-sans"; import "@fontsource-variable/alexandria"; import "@fontsource-variable/noto-naskh-arabic"; import "./style.css";
 import { LAWS, FULL, WORDS, ABOUT, IDEAS } from "./words.js";
 
-const SERVER = import.meta.env.VITE_SERVER ?? (import.meta.env.DEV ? "http://localhost:8788" : "https://fasl.m-fakir.workers.dev"), CODE = "https://github.com/Symooomzip/AI-Legal-Assistant-Moroccan-Law---RAG-based-System", DESK = "#0f5148";
+const SERVER = import.meta.env.VITE_SERVER ?? (import.meta.env.DEV ? "http://localhost:8788" : "https://fasl.m-fakir.workers.dev"), CODE = "https://github.com/Symooomzip/fasl", DESK = "#0f5148";
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], main = $("#main"), esc = (t) => String(t).replace(/(\d)[ \u202f](?=\d{3}(?!\d))/g, "$1\u00a0").replace(/ (?=[?!:;»])/g, "\u00a0").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const calm = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 900px)");
 const kept = {}, once = (u) => kept[u] ??= fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }).catch((e) => { delete kept[u]; throw e; });
@@ -130,7 +130,7 @@ async function about() {
   const cell = (x) => x ? `<a href="${esc(encodeURI(x.url))}" target="_blank" rel="noopener">${date(x.date)}</a>` : t.none;
   main.innerHTML = `<h1>${t.h}</h1><p class="lead">${t.intro}</p><table class="sheet"><thead><tr>${t.table.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${Object.keys(LAWS).map((k) => `<tr><th scope="row"><a href="#/${k}" style="--c:${LAWS[k].c}">${FULL[k][lang]}</a></th><td data-h="${t.table[1]}">${cell(index[k].ar)}</td><td data-h="${t.table[2]}">${cell(index[k].fr)}</td></tr>`).join("")}</tbody></table>
     ${t.parts.map(([h, ps]) => `<section><h2>${h}</h2>${ps.map((p) => `<p>${p}</p>`).join("")}</section>`).join("")}
-    <section class="exam"><h2>${t.test}</h2><p>${t.testIntro}</p><dl>${t.rows.map(([h, n, of], i) => `<div><dt>${h}</dt><dd><span class="bar${i ? "" : " before"}"><i style="width:${n / of * 100}%"></i></span><b dir="ltr">${n}/${of}</b></dd></div>`).join("")}</dl><p>${t.after}</p></section><p class="who">${t.who} <a href="${CODE}" target="_blank" rel="noopener">${t.code}</a></p>`;
+    <section class="exam"><h2>${t.test}</h2><p>${t.testIntro}</p><dl>${t.rows.map(([h, n, of]) => `<div><dt>${h}</dt><dd><span class="bar"><i style="width:${n / of * 100}%"></i></span><b dir="ltr">${n}/${of}</b></dd></div>`).join("")}</dl><p>${t.after}</p></section><p class="who">${t.who} <a href="${CODE}" target="_blank" rel="noopener">${t.code}</a></p>`;
 }
 
 async function route() {
