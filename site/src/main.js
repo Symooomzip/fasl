@@ -1,5 +1,5 @@
 import "@fontsource/aref-ruqaa/latin-700.css"; import "@fontsource/amiri/latin-400.css"; import "@fontsource/amiri/latin-700.css"; import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/alexandria"; import "@fontsource-variable/noto-naskh-arabic"; import "./style.css";
+import "@fontsource-variable/shantell-sans"; import "@fontsource-variable/alexandria"; import "@fontsource-variable/noto-naskh-arabic"; import "./style.css";
 import { LAWS, FULL, WORDS, ABOUT, IDEAS } from "./words.js";
 
 const SERVER = import.meta.env.VITE_SERVER ?? (import.meta.env.DEV ? "http://localhost:8788" : "https://fasl.m-fakir.workers.dev"), CODE = "https://github.com/Symooomzip/AI-Legal-Assistant-Moroccan-Law---RAG-based-System", DESK = "#0f5148";
@@ -25,14 +25,25 @@ function home(q = "") {
   main.innerHTML = `<section class="hero"><div class="say"><h1>${w.head}</h1><p class="sub">${w.sub}</p></div>
     <form class="ask"><label for="q">${w.field}</label><textarea id="q" rows="2" maxlength="400" placeholder="${w.hint}">${esc(q)}</textarea><div><p>${w.info}</p><button>${w.ask}</button></div></form>
     <div class="try"></div></section>
-    <nav class="drawer" aria-label="${w.drawer}">${Object.entries(LAWS).map(([k, l], i) => `<a class="folder" href="#/${k}" data-law="${k}" style="--c:${l.c};--i:${i};--t:${i * 3 % 5};--m:${i % 3}"><span class="tab"><b>${l[lang]}</b><i></i></span><span class="slips"></span></a>`).join("")}</nav>`;
+    <nav class="drawer" aria-label="${w.drawer}">${Object.entries(LAWS).map(([k, l], i) => `<a class="folder" href="#/${k}" data-law="${k}" style="--c:${l.c};--i:${i};--t:${i * 3 % 5};--m:${i % 3};--s:${i * 3 + 2 + i % 2}"><span class="papers"><u></u><u></u></span><span class="front"></span><span class="tab"><b>${l[lang]}</b><i></i></span><span class="slips"></span></a>`).join("")}</nav>`;
   wire();
   once("/laws/index.json").then((x) => $$(".folder").forEach((f) => $("i", f).textContent = x[f.dataset.law].count));
   if (!q) ideas();
 }
+// one pen drawing for each sticky note: the box you carry home, the cheque that bounces, the rent that goes up, a child between two parents
+const PEN = {
+  labour: "M12 36H72L67 68H17ZM34 49H50M30 36C30 24 25 17 17 14M30 28C33 19 40 15 47 16M54 36V20H67V36M58 26H63",
+  commerce: "M42 12L88 5L92 31L46 38ZM49 19L66 16M50 26L60 24.500M68 28C71 22 73 31 76 25S81 27 85 23M6 68C12 44 22 44 28 68C32 54 39 54 43 66M36 60L43 67L50 60",
+  home_lease: "M6 40L32 15L58 40M13 34V68H51V34M27 68V51H37V68M76 68V20M65 32L76 19L87 32",
+  family: "M18 8a7 7 0 1 0 .1 0M18 22V46L10 69M18 46L26 69M18 31L41 49M78 8a7 7 0 1 0 .1 0M78 22V46L70 69M78 46L86 69M78 31L55 49M48 32a5.500 5.500 0 1 0 .1 0M48 43V57L43 69M48 57L53 69M41 49H55",
+};
 function ideas() {
-  $(".try").innerHTML = `<h2>${w.try}</h2><ul>${IDEAS[lang].map(([k, q]) => `<li><button style="--c:${LAWS[k].c}"><b>${LAWS[k][lang]}</b><span>${esc(q)}</span></button></li>`).join("")}</ul>`;
-  $$(".try button").forEach((b, i) => b.onclick = async () => { const me = turn, q = IDEAS[lang][i][1], at = await once("/examples.json").then((x) => x.findIndex((e) => e.q === q), () => -1); if (me === turn) at < 0 ? question(q) : location.hash = `#/dossier/${at}`; });
+  $(".try").innerHTML = `<h2>${w.try}</h2><ul>${IDEAS[lang].map(([k, q]) => `<li><button style="--c:${LAWS[k].c}"><span class="note"><span>${esc(q).replace(/\S*-\S+/g, "<i>$&</i>")}</span><svg viewBox="0 0 96 74" aria-hidden="true"><path pathLength="1" d="${PEN[k]}"/></svg></span></button></li>`).join("")}</ul>`;
+  $$(".try button").forEach((b, i) => b.onclick = async () => {
+    const me = turn, q = IDEAS[lang][i][1]; b.classList.add("off");
+    const [at] = await Promise.all([once("/examples.json").then((x) => x.findIndex((e) => e.q === q), () => -1), new Promise((r) => setTimeout(r, calm.matches ? 0 : 380))]);
+    if (me === turn) at < 0 ? question(q) : location.hash = `#/dossier/${at}`;
+  });
 }
 
 // ---- a question. What the drawer shows is what the server is really doing: the laws it picks, then the articles it reads
