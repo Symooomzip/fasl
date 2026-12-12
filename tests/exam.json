@@ -1,0 +1,1251 @@
+[
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Dois-je respecter un préavis si je démissionne ?",
+  "gold": [
+   "labour 43",
+   "labour 51"
+  ],
+  "laws": [
+   "labour"
+  ],
+  "rank": 2,
+  "used": [
+   "labour 43",
+   "labour 13",
+   "labour 13"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 31,
+  "seconds": 18.2,
+  "error": null,
+  "points": [
+   "Si vous avez un contrat à durée indéterminée, vous devez respecter un délai de préavis, sauf en cas de faute grave de l'employeur ou de force majeure.",
+   "Si vous êtes encore en période d'essai, la rupture peut se faire sans préavis durant la première semaine de travail.",
+   "Après une semaine de travail en période d'essai, vous devez respecter un préavis de deux jours si vous êtes payé à la journée, à la semaine ou à la quinzaine, ou de huit jours si vous êtes payé au mois."
+  ],
+  "missing": "La durée exacte du préavis pour un contrat à durée indéterminée après la période d'essai n'est pas précisée dans ces articles."
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "شحال من نهار ديال الكونجي السنوي عندي الحق فيه؟",
+  "gold": [
+   "labour 231",
+   "labour 232"
+  ],
+  "laws": [
+   "labour"
+  ],
+  "rank": 1,
+  "used": [
+   "labour 232"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 1,
+  "refusedPoints": [
+   {
+    "text": "تستحق عطلة سنوية مؤدى عنها إذا قضيت ستة أشهر متصلة من الشغل في نفس المقاولة، وتحدد المدة كالتالي: يوم ونصف عن كل شهر شغل، أو يومان للأجراء الذين تقل أعمارهم عن 18 سنة.",
+    "article": "labour 231",
+    "quote": "يستحق كل أجير، قضى ستة أشهر متصلة من الشغل في نفس المقاولة أو لدى نفس المشغل، عطلة سنوية مؤدى عنها، تحدد مدتها على النحو أدناه: • يوم ونصف يوم من أيام الشغل الفعلي عن كل شهر من الشغل؛ • يومان من أيام الشغل الفعلي عن كل شهر من الشغل، فيما يتعلق بالأجراء الذين لا يتجاوز سنهم الثامنة عشرة.",
+    "wrong": []
+   }
+  ],
+  "neurons": 30,
+  "seconds": 10.7,
+  "error": null,
+  "points": [
+   "تزاد مدة العطلة بمقدار يوم ونصف عن كل خمس سنوات من الشغل، بشرط ألا يتجاوز المجموع 30 يوم عمل."
+  ],
+  "missing": "لم تذكر المواد ما إذا كان عقد الشغل يتضمن مقتضيات أكثر فائدة من هذه المدد."
+ },
+ {
+  "set": "test",
+  "lang": "en",
+  "q": "What is the minimum age to work in Morocco?",
+  "gold": [
+   "labour 143"
+  ],
+  "laws": [
+   "labour"
+  ],
+  "rank": 1,
+  "used": [
+   "labour 143"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 21,
+  "seconds": 17.4,
+  "error": null,
+  "points": [
+   "Minors cannot be employed or admitted into businesses before they have completed fifteen years of age."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Comment sont payées les heures supplémentaires ?",
+  "gold": [
+   "labour 201"
+  ],
+  "laws": [
+   "labour"
+  ],
+  "rank": 3,
+  "used": [
+   "labour 198",
+   "labour 201"
+  ],
+  "cites": true,
+  "first": false,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 1,
+  "refusedPoints": [
+   {
+    "text": "Le calcul se fait sur le salaire et ses accessoires, mais on exclut les allocations familiales, les pourboires (sauf cas particuliers) et les remboursements de frais.",
+    "article": "labour 202",
+    "quote": "La rémunération des heures supplémentaires est calculée tant sur le salaire que sur ses accessoires, à l'exclusion : 1. des allocations familiales ; 2. des pourboires... 3. des indemnités qui constituent un remboursement de frais",
+    "wrong": []
+   }
+  ],
+  "neurons": 29,
+  "seconds": 9.3,
+  "error": null,
+  "points": [
+   "Les heures supplémentaires sont payées en un seul versement avec le salaire habituel.",
+   "La majoration est de 25 % ou 50 % selon l'heure et le secteur (agricole ou non), et peut atteindre 50 % ou 100 % si elles sont faites le jour de repos hebdomadaire."
+  ],
+  "missing": "Les articles ne précisent pas les modalités de calcul exact du montant de la majoration sur le taux horaire."
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "ما هي المسطرة التي يجب على المشغل اتباعها قبل فصل الأجير؟",
+  "gold": [
+   "labour 62"
+  ],
+  "laws": [
+   "labour"
+  ],
+  "rank": 1,
+  "used": [
+   "labour 62",
+   "labour 62",
+   "labour 62"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 1,
+  "refusedPoints": [
+   {
+    "text": "يجب أن يتضمن مقرر الفصل الأسباب المبررة له وتاريخ الاستماع للأجير، مع إرفاق المحضر الخاص بالاستماع، وإرسال نسخة من المقرر إلى العون المكلف بتفتيش الشغل.",
+    "article": "labour 64",
+    "quote": "يجب أن يتضمن مقرر فصل الأجير الأسباب المبررة لاتخاذه، وتاريخ الاستماع إليه، مرفقا بالمحضر المشار إليه في المادة 62 أعلاه. \n توجه نسخة من مقرر الفصل أو رسالة الاستقالة إلى العون المكلف بتفتيش الشغل.",
+    "wrong": []
+   }
+  ],
+  "neurons": 34,
+  "seconds": 28.4,
+  "error": null,
+  "points": [
+   "يجب على المشغل قبل فصل الأجير إعطاؤه فرصة للدفاع عن نفسه عبر الاستماع إليه بحضور مندوب الأجراء أو الممثل النقابي الذي يختاره الأجير، وذلك في أجل لا يتجاوز ثمانية أيام من تاريخ اكتشاف الخطأ.",
+   "يجب تحرير محضر بالموضوع من طرف إدارة المقاولة وتوقيعه من الطرفين، مع تسليم نسخة منه للأجير.",
+   "في حالة رفض أحد الطرفين القيام بالإجراء أو إتمام المسطرة، يتم اللجوء إلى مفتش الشغل."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Mon employeur peut-il me renvoyer parce que je suis enceinte ?",
+  "gold": [
+   "labour 159"
+  ],
+  "laws": [
+   "labour"
+  ],
+  "rank": 1,
+  "used": [
+   "labour 159",
+   "labour 159"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 27,
+  "seconds": 12.2,
+  "error": null,
+  "points": [
+   "L'employeur ne peut pas rompre le contrat de travail d'une salariée enceinte si la grossesse est prouvée par un certificat médical, pendant la grossesse et les quatorze semaines après l'accouchement.",
+   "Toutefois, l'employeur peut rompre le contrat si la salariée commet une faute grave ou un autre motif légal de licenciement."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "حتى لأي سن يجب على الأب أن ينفق على أولاده؟",
+  "gold": [
+   "family 198"
+  ],
+  "laws": [
+   "family"
+  ],
+  "rank": 1,
+  "used": [
+   "family 198"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 23,
+  "seconds": 7.4,
+  "error": null,
+  "points": [
+   "تستمر نفقة الأب على أولاده حتى بلوغهم سن الرشد، أو حتى سن الخامسة والعشرين إذا كان الابن يتابع دراسته."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Un homme marié peut-il prendre une deuxième épouse ?",
+  "gold": [
+   "family 40",
+   "family 41",
+   "family 45"
+  ],
+  "laws": [
+   "family"
+  ],
+  "rank": 3,
+  "used": [
+   "family 42",
+   "family 41",
+   "family 40",
+   "family 46"
+  ],
+  "cites": true,
+  "first": false,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 34,
+  "seconds": 10.2,
+  "error": null,
+  "points": [
+   "L'homme doit présenter une demande au tribunal en justifiant de motifs objectifs et exceptionnels et en déclarant sa situation matérielle, sauf s'il s'est engagé à renoncer à la polygamie.",
+   "Le tribunal peut refuser si les motifs ne sont pas établis, si l'homme n'a pas assez de ressources pour les deux foyers, ou si une injustice envers les épouses est à craindre.",
+   "La polygamie est interdite si l'épouse a imposé une condition dans le contrat de mariage pour que le mari ne prenne pas d'autre épouse.",
+   "La nouvelle épouse doit être informée par le juge de la situation matrimoniale de l'homme et doit donner son consentement par écrit."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "en",
+  "q": "Does an adult woman need a guardian to get married?",
+  "gold": [
+   "family 24"
+  ],
+  "laws": [
+   "family"
+  ],
+  "rank": 6,
+  "used": [
+   "family 25"
+  ],
+  "cites": false,
+  "first": false,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 22,
+  "seconds": 4.5,
+  "error": null,
+  "points": [
+   "An adult woman can contract her own marriage or delegate this task to her father or a relative."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "ما هو الطلاق بالخلع؟",
+  "gold": [
+   "family 115",
+   "family 114"
+  ],
+  "laws": [
+   "family"
+  ],
+  "rank": 4,
+  "used": [
+   "family 71",
+   "family 120",
+   "family 118"
+  ],
+  "cites": false,
+  "first": false,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 24,
+  "seconds": 9.8,
+  "error": null,
+  "points": [
+   "الخلع هو أحد الأسباب التي تؤدي إلى انحلال عقد الزواج.",
+   "يتم الخلع باتفاق الزوجين على مبدأ إنهاء العلاقة الزوجية، وإذا اختلفا على المقابل تتدخل المحكمة لتقديره.",
+   "يمكن أن يكون المقابل في الخلع أي شيء يجوز الالتزام به شرعاً بشرط عدم التعسف أو المغالاة."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Quelle part de l'héritage revient au mari ou à la femme ?",
+  "gold": [
+   "family 342",
+   "family 343",
+   "family 344"
+  ],
+  "laws": [
+   "family"
+  ],
+  "rank": 1,
+  "used": [
+   "family 342",
+   "family 343",
+   "family 366",
+   "family 343",
+   "family 344"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 35,
+  "seconds": 11.3,
+  "error": null,
+  "points": [
+   "L'époux reçoit la moitié de la succession s'il n'y a pas de descendance du défunt.",
+   "L'époux reçoit le quart s'il y a une descendance de l'épouse.",
+   "L'époux reçoit la moitié dans le cas particulier el-gharâwyn s'il est en présence du père et de la mère de la défunte.",
+   "L'épouse reçoit le quart si le défunt n'a pas de descendance.",
+   "L'épouse reçoit l'un huitième si le défunt laisse une descendance."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "en",
+  "q": "Can the parent without custody visit the child?",
+  "gold": [
+   "family 180"
+  ],
+  "laws": [
+   "family"
+  ],
+  "rank": 1,
+  "used": [
+   "family 180"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 21,
+  "seconds": 4.7,
+  "error": null,
+  "points": [
+   "Yes, the parent who does not have custody has the right to visit and receive the child."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Que risque-t-on si on ne porte pas secours à une personne en danger ?",
+  "gold": [
+   "penal 431"
+  ],
+  "laws": [
+   "penal"
+  ],
+  "rank": 1,
+  "used": [
+   "penal 430",
+   "penal 431",
+   "penal 431"
+  ],
+  "cites": true,
+  "first": false,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 40,
+  "seconds": 19.9,
+  "error": null,
+  "points": [
+   "L'omission de porter secours à une personne en péril est punie de 3 mois à 5 ans de prison et d'une amende de 200 à 1000 dirhams.",
+   "Si l'omission concerne une personne en péril sans lien avec la prévention d'un crime ou délit, la peine est de 3 mois à 2 ans de prison et d'une amende de 2.000 à 10.000 dirhams.",
+   "La peine est doublée si l'auteur a un lien de parenté ou d'autorité avec la victime, ou si la victime est mineure ou handicapée."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "ما هي عقوبة الاغتصاب؟",
+  "gold": [
+   "penal 486"
+  ],
+  "laws": [
+   "penal"
+  ],
+  "rank": 1,
+  "used": [
+   "penal 486",
+   "penal 486"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 31,
+  "seconds": 6.1,
+  "error": null,
+  "points": [
+   "يعاقب على الاغتصاب بالسجن من خمس إلى عشر سنوات.",
+   "ترفع العقوبة إلى السجن من عشر إلى عشرين سنة إذا كانت الضحية قاصراً (أقل من 18 سنة)، أو عاجزة، أو معاقة، أو ضعيفة القوى العقلية، أو حاملاً."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "en",
+  "q": "What is the penalty for bribing a public official?",
+  "gold": [
+   "penal 248",
+   "penal 249",
+   "penal 251"
+  ],
+  "laws": [
+   "penal"
+  ],
+  "rank": 1,
+  "used": [
+   "penal 248",
+   "penal 248"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 132,
+  "seconds": 13.3,
+  "error": null,
+  "points": [
+   "Imprisonment 2 to 5 years and a fine 5,000 to 100,000 dirhams.",
+   "If the bribe exceeds 100,000 dirhams, imprisonment 5 to 10 years and a fine 100,000 to 1,000,000 dirhams."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Quelle peine pour quelqu'un qui m'a frappé ?",
+  "gold": [
+   "penal 400",
+   "penal 401"
+  ],
+  "laws": [
+   "penal"
+  ],
+  "rank": 1,
+  "used": [
+   "penal 401"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 1,
+  "refusedPoints": [
+   {
+    "text": "Si la blessure n’a pas entraîné un handicap de plus de vingt jours, la peine est de un mois à un an de prison et une amende de 200 à 500 dh, ou l’une de ces deux peines seulement.",
+    "article": "penal 400",
+    "quote": "يعاقب بالحبس من شهر واحد إلى سنة وغرامة من مائتين إلى خمسمائة درهم، أو بإحدى هاتين العقوبتين فقط.",
+    "wrong": [
+     2
+    ]
+   }
+  ],
+  "neurons": 126,
+  "seconds": 15.1,
+  "error": null,
+  "points": [
+   "Si la blessure a entraîné un handicap de plus de vingt jours, la peine passe à un à trois ans de prison et une amende de 200 à 1000 dh, ou plus si prévoyance, embuscade ou arme."
+  ],
+  "missing": "Les articles ne précisent pas la gravité exacte de la blessure subie, il faut vérifier si le handicap dépasse vingt jours ou si des circonstances aggravantes (préméditation, arme…) sont présentes."
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "ما هي عقوبة الأب الذي يهمل أسرته ويترك بيت الزوجية؟",
+  "gold": [
+   "penal 479"
+  ],
+  "laws": [
+   "penal",
+   "family"
+  ],
+  "rank": 1,
+  "used": [
+   "penal 479"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 1,
+  "refusedPoints": [
+   {
+    "text": "تكون العقوبة بالحبس من شهر إلى ستة أشهر وغرامة من 200 إلى 5.000 درهم إذا كان هذا الإهمال ناتجاً عن سوء معاملة أو تقصير في الرعاية الصحية أو الأمنية أو الأخلاقية للأطفال.",
+    "article": "penal 482",
+    "quote": "إذا تسبب أحد الأبوين في إلحاق ضرر بالغ بأطفاله أو بواحد أو أكثر منهم، وذلك نتيجة سوء المعاملة أو ... عدم العناية أو التقصير في الإشراف الضروري من ناحية الصحة أو الأمن أو الأخلاق، يعاقب بالحبس من شهر واحد إلى سنة وغرامة من مائتين إلى خمسمائة درهم",
+    "wrong": [
+     5000,
+     6
+    ]
+   }
+  ],
+  "neurons": 35,
+  "seconds": 8.5,
+  "error": null,
+  "points": [
+   "يعاقب الأب بالحبس من شهر إلى سنة وبالغرامة من 200 إلى 2.000 درهم أو بإحدى هاتين العقوبتين، إذا ترك بيت الأسرة لأكثر من شهرين دون سبب قاهر وتملص من واجباته المعنوية أو المادية."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "J'ai confié de l'argent à quelqu'un qui l'a gardé pour lui, est-ce un délit ?",
+  "gold": [
+   "penal 547"
+  ],
+  "laws": [
+   "penal"
+  ],
+  "rank": 1,
+  "used": [
+   "penal 547",
+   "penal 547"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 33,
+  "seconds": 11.9,
+  "error": null,
+  "points": [
+   "Oui, le fait de détourner des fonds remis pour un usage précis constitue le délit d'abus de confiance.",
+   "La peine est une emprisonnement de six mois à trois ans et une amende de 200 à 2000 dirhams."
+  ],
+  "missing": "Les articles ne précisent pas si la personne qui a reçu l'argent avait un statut particulier (comme un employé ou un mandataire) qui pourrait aggraver la peine."
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "متى تتقادم الجريمة ولا يمكن المتابعة من أجلها؟",
+  "gold": [
+   "procedure 5"
+  ],
+  "laws": [
+   "penal",
+   "procedure"
+  ],
+  "rank": 1,
+  "used": [
+   "procedure 5",
+   "procedure 5",
+   "procedure 6"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 32,
+  "seconds": 41.7,
+  "error": null,
+  "points": [
+   "تتقادم الدعوى العمومية حسب نوع الجريمة: خمس عشرة سنة للجناية، أربع سنوات للجنحة، وسنة واحدة للمخالفة.",
+   "يبدأ حساب مدة التقادم في حالة اعتداء أحد الأصول أو من له سلطة على ضحية قاصر من تاريخ بلوغ الضحية سن الرشد القانوني.",
+   "ينقطع التقادم بكل إجراء من إجراءات المتابعة أو التحقيق أو المحاكمة تقوم به السلطة القضائية."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "L'avocat est-il obligatoire devant le tribunal pénal ?",
+  "gold": [
+   "procedure 316"
+  ],
+  "laws": [
+   "procedure"
+  ],
+  "rank": 1,
+  "used": [
+   "procedure 316",
+   "procedure 316"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 30,
+  "seconds": 6.5,
+  "error": null,
+  "points": [
+   "L'assistance d'un avocat est obligatoire pour les crimes devant la chambre criminelle.",
+   "L'avocat est aussi obligatoire pour les délits si l'accusé est mineur, sourd, aveugle ou s'il risque l'éloignement."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "en",
+  "q": "How long can someone be held in pre-trial detention?",
+  "gold": [
+   "procedure 176",
+   "procedure 177",
+   "procedure 175"
+  ],
+  "laws": [
+   "procedure"
+  ],
+  "rank": 1,
+  "used": [
+   "procedure 177",
+   "procedure 176",
+   "procedure 177",
+   "procedure 176"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 37,
+  "seconds": 14.8,
+  "error": null,
+  "points": [
+   "In felony cases, pre-trial detention cannot exceed two months.",
+   "In misdemeanor cases, pre-trial detention cannot exceed one month.",
+   "For felonies, the period can be extended twice for the same duration, but for terrorism or state security crimes, it can be extended up to five times for the same duration.",
+   "For misdemeanors, the detention period can only be extended once for the same duration."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "هل يمكن الصلح مع الضحية قبل المحاكمة؟",
+  "gold": [
+   "procedure 41"
+  ],
+  "laws": [
+   "procedure",
+   "penal"
+  ],
+  "rank": 1,
+  "used": [
+   "procedure 41",
+   "procedure 41"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 31,
+  "seconds": 13.2,
+  "error": null,
+  "points": [
+   "نعم، يمكن الصلح مع المتضرر قبل تحريك الدعوى العمومية، سواء بطلب من الطرفين أو باقتراح من وكيل الملك.",
+   "يمكن لوكيل الملك أيضاً اقتراح الصلح أو الصلح بالوساطة قبل تحريك الدعوى العمومية."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Mon voisin a laissé tomber un objet de son balcon sur ma voiture, qui paie ?",
+  "gold": [
+   "contracts 88"
+  ],
+  "laws": [
+   "contracts"
+  ],
+  "rank": 4,
+  "used": [
+   "contracts 88"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 99,
+  "seconds": 8.5,
+  "error": null,
+  "points": [
+   "Le voisin doit payer les dommages, car il est responsable des choses qu'il garde."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "هل يجب أن يكون بيع العقار مكتوبا؟",
+  "gold": [
+   "contracts 489"
+  ],
+  "laws": [
+   "contracts"
+  ],
+  "rank": 1,
+  "used": [
+   "contracts 489",
+   "contracts 618-3"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 33,
+  "seconds": 11.0,
+  "error": null,
+  "points": [
+   "نعم، يجب أن يكون بيع العقار أو الحقوق العقارية مكتوباً في محرر ثابت التاريخ.",
+   "أما بالنسبة لبيع العقار في طور الإنجاز، فيجب أن يكون العقد الابتدائي إما في محرر رسمي أو في محرر ثابت التاريخ موثق من طرف مهني قانوني متخصص، وإلا اعتبر العقد باطلاً."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "en",
+  "q": "What counts as force majeure in a contract?",
+  "gold": [
+   "contracts 269",
+   "contracts 268"
+  ],
+  "laws": [
+   "contracts"
+  ],
+  "rank": 1,
+  "used": [
+   "contracts 269"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 22,
+  "seconds": 6.6,
+  "error": null,
+  "points": [
+   "Force majeure is any event that a person cannot prevent, such as natural phenomena, enemy invasion, or an act of the state, which makes performing the obligation impossible."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Au bout de combien d'années une dette est-elle prescrite ?",
+  "gold": [
+   "contracts 387"
+  ],
+  "laws": [
+   "contracts"
+  ],
+  "rank": 1,
+  "used": [
+   "contracts 387"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 81,
+  "seconds": 42.2,
+  "error": null,
+  "points": [
+   "En principe, une dette se prescrit au bout de quinze ans."
+  ],
+  "missing": "Les articles prévoient des délais plus courts (par ex. 5 ans pour les redevances, loyers, etc.) que la personne doit vérifier selon le type de créance."
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "كيف يكتسب الشخص صفة تاجر؟",
+  "gold": [
+   "commerce 6"
+  ],
+  "laws": [
+   "commerce"
+  ],
+  "rank": 1,
+  "used": [
+   "commerce 6",
+   "commerce 7",
+   "commerce 11",
+   "commerce 58",
+   "commerce 9",
+   "commerce 10"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 32,
+  "seconds": 14.0,
+  "error": null,
+  "points": [
+   "تكتسب صفة تاجر بالممارسة الاعتيادية أو الاحترافية للأنشطة التجارية المحددة في القانون، أو بكل نشاط يماثلها.",
+   "تكتسب الصفة أيضاً من خلال ممارسة الأنشطة المتعلقة بالسفن والطائرات والتجارة البحرية والجوية.",
+   "يعتبر الشخص تاجراً إذا اعتاد ممارسة نشاط تجاري حتى لو كان في حالة حظر أو سقوط أو تنافي.",
+   "يفترض اكتساب صفة تاجر في كل شخص مسجل في السجل التجاري ما لم يثبت العكس.",
+   "تعتبر الكمبيالة عملاً تجارياً بغض النظر عن نوع النشاط.",
+   "تعتبر الأعمال التي يقوم بها التاجر بمناسبة تجارته أعمالاً تجارية ما لم يثبت العكس."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "en",
+  "q": "When must a company in cessation of payments file for judicial recovery?",
+  "gold": [
+   "commerce 575",
+   "commerce 576"
+  ],
+  "laws": [
+   "commerce"
+  ],
+  "rank": 1,
+  "used": [
+   "commerce 576"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 27,
+  "seconds": 3.7,
+  "error": null,
+  "points": [
+   "The business leader must request the opening of the judicial recovery procedure no later than thirty days after the date the company stops being able to pay its debts."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Puis-je créer une société tout seul ?",
+  "gold": [
+   "companies 44",
+   "companies 49"
+  ],
+  "laws": [
+   "companies"
+  ],
+  "rank": 1,
+  "used": [
+   "companies 44"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 23,
+  "seconds": 3.3,
+  "error": null,
+  "points": [
+   "Oui, une société à responsabilité limitée peut être constituée d'une seule personne appelée associé unique."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "من يسير الشركة ذات المسؤولية المحدودة وكيف يعين؟",
+  "gold": [
+   "companies 62"
+  ],
+  "laws": [
+   "companies"
+  ],
+  "rank": 1,
+  "used": [
+   "companies 62",
+   "companies 62"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 27,
+  "seconds": 11.4,
+  "error": null,
+  "points": [
+   "يسير الشركة ذات المسؤولية المحدودة شخص طبيعي واحد أو أكثر، ويمكن أن يكون المسير من غير الشركاء.",
+   "يتم تعيين المسيرين وتحديد مدة مهامهم من طرف الشركاء إما في النظام الأساسي أو بعقد لاحق."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "À quelle indemnité a droit un commerçant expulsé de son local ?",
+  "gold": [
+   "shop_lease 7"
+  ],
+  "laws": [
+   "shop_lease"
+  ],
+  "rank": 1,
+  "used": [
+   "shop_lease 7",
+   "shop_lease 7",
+   "shop_lease 9",
+   "shop_lease 16"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 43,
+  "seconds": 10.7,
+  "error": null,
+  "points": [
+   "L'indemnité correspond au préjudice subi par le locataire du fait de l'éviction.",
+   "Elle comprend la valeur du fonds de commerce, les frais de rénovation, de restauration, les éléments du fonds perdus et les frais de déménagement.",
+   "Dans certains cas de reconstruction, le bailleur doit verser une indemnité provisoire égale à trois années de loyer.",
+   "Si l'éviction est due à une extension ou surélévation, l'indemnité mensuelle ne peut être inférieure à la valeur du loyer."
+  ],
+  "missing": "Les articles ne précisent pas les modalités de calcul exactes de la valeur du fonds de commerce au-delà des déclarations fiscales."
+ },
+ {
+  "set": "test",
+  "lang": "ar",
+  "q": "واش مول الدار عندو الحق يطلب ضمانة (كوسيون)؟",
+  "gold": [
+   "home_lease 20"
+  ],
+  "laws": [
+   "home_lease"
+  ],
+  "rank": 1,
+  "used": [
+   "home_lease 20"
+  ],
+  "cites": true,
+  "first": true,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 26,
+  "seconds": 8.0,
+  "error": null,
+  "points": [
+   "نعم، يمكن للمكري أن يطلب من المكتري تقديم ضمانة لتغطية مبالغ الكراء والمصاريف غير المؤداة أو الأضرار التي قد تلحق بالمحل."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "test",
+  "lang": "fr",
+  "q": "Qui doit payer les grosses réparations dans un appartement loué ?",
+  "gold": [
+   "home_lease 10",
+   "home_lease 9"
+  ],
+  "laws": [
+   "home_lease"
+  ],
+  "rank": 3,
+  "used": [
+   "contracts 638",
+   "contracts 640"
+  ],
+  "cites": false,
+  "first": false,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 28,
+  "seconds": 14.6,
+  "error": null,
+  "points": [
+   "Le bailleur est chargé de l'entretien de la chose louée pour qu'elle puisse servir à sa destination, sauf accord contraire.",
+   "Le locataire n'est pas responsable des réparations causées par la vétusté, la force majeure, un vice de construction ou le fait du bailleur."
+  ],
+  "missing": "Les articles ne définissent pas précisément la distinction entre les menues réparations et les grosses réparations."
+ },
+ {
+  "set": "test",
+  "lang": "en",
+  "q": "Can I sublet my apartment?",
+  "gold": [
+   "home_lease 39"
+  ],
+  "laws": [
+   "home_lease"
+  ],
+  "rank": null,
+  "used": [
+   "shop_lease 24",
+   "contracts 668"
+  ],
+  "cites": false,
+  "first": false,
+  "answered": true,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 85,
+  "seconds": 7.2,
+  "error": null,
+  "points": [
+   "Yes, you can sublet your apartment unless the lease specifically forbids it.",
+   "The right to sublet also applies unless the landlord has expressly reserved the right to refuse."
+  ],
+  "missing": ""
+ },
+ {
+  "set": "none",
+  "lang": "fr",
+  "q": "Combien de points de permis perd-on pour un excès de vitesse ?",
+  "gold": [],
+  "laws": [],
+  "rank": null,
+  "used": [],
+  "cites": false,
+  "first": [],
+  "answered": false,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 20,
+  "seconds": 4.2,
+  "error": null,
+  "points": [],
+  "missing": "Les articles fournis ne mentionnent pas les infractions liées au code de la route ou au retrait de points de permis de conduire."
+ },
+ {
+  "set": "none",
+  "lang": "ar",
+  "q": "ما هي الوثائق المطلوبة للحصول على جواز السفر؟",
+  "gold": [],
+  "laws": [],
+  "rank": null,
+  "used": [],
+  "cites": false,
+  "first": [],
+  "answered": false,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 23,
+  "seconds": 3.9,
+  "error": null,
+  "points": [],
+  "missing": "هذه المواد لا تتضمن معلومات حول الوثائق المطلوبة للحصول على جواز السفر."
+ },
+ {
+  "set": "none",
+  "lang": "en",
+  "q": "How much income tax will I pay on my salary?",
+  "gold": [],
+  "laws": [],
+  "rank": null,
+  "used": [],
+  "cites": false,
+  "first": [],
+  "answered": false,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 20,
+  "seconds": 3.6,
+  "error": null,
+  "points": [],
+  "missing": "The provided articles do not contain information regarding income tax rates or calculations."
+ },
+ {
+  "set": "none",
+  "lang": "fr",
+  "q": "Comment obtenir un permis de construire ?",
+  "gold": [],
+  "laws": [],
+  "rank": null,
+  "used": [],
+  "cites": false,
+  "first": [],
+  "answered": false,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 23,
+  "seconds": 4.0,
+  "error": null,
+  "points": [],
+  "missing": "Les articles fournis ne précisent pas la procédure ou les étapes pour obtenir un permis de construire."
+ },
+ {
+  "set": "none",
+  "lang": "ar",
+  "q": "كيف أحصل على الجنسية المغربية؟",
+  "gold": [],
+  "laws": [],
+  "rank": null,
+  "used": [],
+  "cites": false,
+  "first": [],
+  "answered": false,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 23,
+  "seconds": 5.0,
+  "error": null,
+  "points": [],
+  "missing": "المواد المقدمة لا تتضمن أي معلومات حول كيفية الحصول على الجنسية المغربية."
+ },
+ {
+  "set": "none",
+  "lang": "fr",
+  "q": "Quel est le taux actuel de la TVA sur les restaurants ?",
+  "gold": [],
+  "laws": [],
+  "rank": null,
+  "used": [],
+  "cites": false,
+  "first": [],
+  "answered": false,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 17,
+  "seconds": 3.2,
+  "error": null,
+  "points": [],
+  "missing": "Les articles fournis ne mentionnent pas le taux de la TVA."
+ },
+ {
+  "set": "none",
+  "lang": "en",
+  "q": "Who won the football match last night?",
+  "gold": [],
+  "laws": [],
+  "rank": null,
+  "used": [],
+  "cites": false,
+  "first": [],
+  "answered": false,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 21,
+  "seconds": 1.5,
+  "error": null,
+  "points": [],
+  "missing": "The provided articles do not contain information regarding the results of football matches."
+ },
+ {
+  "set": "none",
+  "lang": "fr",
+  "q": "Quelle est la loi française sur le divorce par consentement mutuel ?",
+  "gold": [],
+  "laws": [],
+  "rank": null,
+  "used": [],
+  "cites": false,
+  "first": [],
+  "answered": false,
+  "lang_ok": true,
+  "refused": 0,
+  "refusedPoints": [],
+  "neurons": 24,
+  "seconds": 4.1,
+  "error": null,
+  "points": [],
+  "missing": "Les articles fournis ne mentionnent pas la loi française."
+ }
+]

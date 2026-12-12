@@ -1,0 +1,1 @@
+export default { async fetch(r, env) { try { const { model, input } = await r.json(); return Response.json(await env.AI.run(model, input)); } catch (e) { return new Response(String(e), { status: 500 }); } } };

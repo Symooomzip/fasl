@@ -89,3 +89,8 @@ frontend/.vite/
 *.h5
 *.pt
 *.pth
+
+# Runs of the practice questions
+tests/tune_*.json
+tests/final*.json
+.wrangler/

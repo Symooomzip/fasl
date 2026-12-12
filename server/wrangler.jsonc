@@ -1,0 +1,16 @@
+{
+  "name": "fasl",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "ai": { "binding": "AI" },
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }],
+  "observability": { "enabled": true },
+  "vars": {
+    "SITES": "https://fasl-maroc.vercel.app,http://localhost:5180",
+    "A_DAY": "200",       // questions a day for everybody
+    "EACH": "15",         // and for one visitor
+    "CLOUD_A_DAY": "70"   // of these, how many the AI of Cloudflare answers. The next ones go to the keys (see llm.js)
+  }
+}

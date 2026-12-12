@@ -1,0 +1,2 @@
+// A door to Workers AI on this computer only:  npx wrangler dev -c laws/lab/wrangler.jsonc --port 8790
+{ "name": "fasl-lab", "main": "index.js", "compatibility_date": "2026-11-01", "ai": { "binding": "AI" } }

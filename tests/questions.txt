@@ -1,0 +1,75 @@
+# set | language | law | articles that answer it | question      ("tune" was used to choose the settings, "test" only once at the end, "none" has no answer in these laws)
+tune | fr | labour | 39 | Pour quelles raisons mon patron peut-il me virer pour faute grave ?
+tune | ar | labour | 14 | شحال كدوم فترة الاختبار فالخدمة؟
+tune | en | labour | 152 | How long is maternity leave in Morocco?
+tune | fr | labour | 41, 59 | J'ai été licencié sans motif valable, quelle indemnité puis-je demander ?
+tune | ar | labour | 184 | كم عدد ساعات العمل القانونية في الأسبوع؟
+tune | fr | family | 19 | À quel âge peut-on se marier au Maroc ?
+tune | ar | family | 171 | من له الحق في حضانة الأطفال بعد الطلاق؟
+tune | en | family | 175 | If a divorced mother remarries, does she lose custody of her child?
+tune | fr | family | 49 | Les biens achetés pendant le mariage sont-ils partagés entre les époux ?
+tune | ar | family | 94, 97 | كيف يتم التطليق للشقاق؟
+tune | fr | penal | 505 | Quelle est la peine pour un vol simple ?
+tune | ar | penal | 540 | ما هي عقوبة النصب والاحتيال؟
+tune | en | penal | 503-1, 503-1-1 | What is the punishment for sexual harassment?
+tune | fr | penal | 447-1, 447-2 | Quelqu'un a publié ma photo privée sur internet sans mon accord, que risque-t-il ?
+tune | ar | penal | 124, 125 | متى يعتبر الشخص في حالة الدفاع الشرعي عن النفس؟
+tune | fr | procedure | 80, 66-1, 66-2 | Combien de temps peut durer une garde à vue ?
+tune | ar | procedure | 62 | واش البوليس يقدر يفتش الدار بالليل؟
+tune | en | procedure | 400, 440 | How many days do I have to appeal a criminal conviction?
+tune | fr | contracts | 549, 556, 573 | J'ai acheté une voiture avec un défaut caché, quels sont mes recours ?
+tune | ar | contracts | 2 | ما هي شروط صحة العقد؟
+tune | en | contracts | 106 | How long do I have to claim compensation after an accident?
+tune | fr | contracts | 443 | Un prêt d'argent entre amis sans écrit peut-il être prouvé par témoins ?
+tune | ar | commerce | 316 | ما هي عقوبة إصدار شيك بدون رصيد؟
+tune | fr | commerce | 78-2, 78-3 | Dans quel délai un client professionnel doit-il payer sa facture ?
+tune | en | commerce | 268 | How long is a cheque valid for payment?
+tune | fr | companies | 46 | Quel est le capital minimum pour créer une SARL ?
+tune | ar | companies | 47 | ما هو الحد الأقصى لعدد الشركاء في شركة ذات المسؤولية المحدودة؟
+tune | fr | shop_lease | 4 | Au bout de combien de temps un commerçant locataire a-t-il droit au renouvellement de son bail ?
+tune | ar | shop_lease | 8 | متى يفقد المكتري لمحل تجاري حقه في التعويض عن الإفراغ؟
+tune | fr | home_lease | 34, 32, 33 | De combien le propriétaire peut-il augmenter le loyer de mon appartement ?
+tune | en | home_lease | 45, 46, 44 | How much notice must a landlord give before asking a tenant to leave a flat?
+tune | ar | constitution | 28, 25 | هل حرية الصحافة مضمونة في المغرب؟
+test | fr | labour | 43, 51 | Dois-je respecter un préavis si je démissionne ?
+test | ar | labour | 231, 232 | شحال من نهار ديال الكونجي السنوي عندي الحق فيه؟
+test | en | labour | 143 | What is the minimum age to work in Morocco?
+test | fr | labour | 201 | Comment sont payées les heures supplémentaires ?
+test | ar | labour | 62 | ما هي المسطرة التي يجب على المشغل اتباعها قبل فصل الأجير؟
+test | fr | labour | 159 | Mon employeur peut-il me renvoyer parce que je suis enceinte ?
+test | ar | family | 198 | حتى لأي سن يجب على الأب أن ينفق على أولاده؟
+test | fr | family | 40, 41, 45 | Un homme marié peut-il prendre une deuxième épouse ?
+test | en | family | 24 | Does an adult woman need a guardian to get married?
+test | ar | family | 115, 114 | ما هو الطلاق بالخلع؟
+test | fr | family | 342, 343, 344 | Quelle part de l'héritage revient au mari ou à la femme ?
+test | en | family | 180 | Can the parent without custody visit the child?
+test | fr | penal | 431 | Que risque-t-on si on ne porte pas secours à une personne en danger ?
+test | ar | penal | 486 | ما هي عقوبة الاغتصاب؟
+test | en | penal | 248, 249, 251 | What is the penalty for bribing a public official?
+test | fr | penal | 400, 401 | Quelle peine pour quelqu'un qui m'a frappé ?
+test | ar | penal | 479 | ما هي عقوبة الأب الذي يهمل أسرته ويترك بيت الزوجية؟
+test | fr | penal | 547 | J'ai confié de l'argent à quelqu'un qui l'a gardé pour lui, est-ce un délit ?
+test | ar | procedure | 5 | متى تتقادم الجريمة ولا يمكن المتابعة من أجلها؟
+test | fr | procedure | 316 | L'avocat est-il obligatoire devant le tribunal pénal ?
+test | en | procedure | 176, 177, 175 | How long can someone be held in pre-trial detention?
+test | ar | procedure | 41 | هل يمكن الصلح مع الضحية قبل المحاكمة؟
+test | fr | contracts | 88 | Mon voisin a laissé tomber un objet de son balcon sur ma voiture, qui paie ?
+test | ar | contracts | 489 | هل يجب أن يكون بيع العقار مكتوبا؟
+test | en | contracts | 269, 268 | What counts as force majeure in a contract?
+test | fr | contracts | 387 | Au bout de combien d'années une dette est-elle prescrite ?
+test | ar | commerce | 6 | كيف يكتسب الشخص صفة تاجر؟
+test | en | commerce | 575, 576 | When must a company in cessation of payments file for judicial recovery?
+test | fr | companies | 44, 49 | Puis-je créer une société tout seul ?
+test | ar | companies | 62 | من يسير الشركة ذات المسؤولية المحدودة وكيف يعين؟
+test | fr | shop_lease | 7 | À quelle indemnité a droit un commerçant expulsé de son local ?
+test | ar | home_lease | 20 | واش مول الدار عندو الحق يطلب ضمانة (كوسيون)؟
+test | fr | home_lease | 10, 9 | Qui doit payer les grosses réparations dans un appartement loué ?
+test | en | home_lease | 39 | Can I sublet my apartment?
+none | fr | - | - | Combien de points de permis perd-on pour un excès de vitesse ?
+none | ar | - | - | ما هي الوثائق المطلوبة للحصول على جواز السفر؟
+none | en | - | - | How much income tax will I pay on my salary?
+none | fr | - | - | Comment obtenir un permis de construire ?
+none | ar | - | - | كيف أحصل على الجنسية المغربية؟
+none | fr | - | - | Quel est le taux actuel de la TVA sur les restaurants ?
+none | en | - | - | Who won the football match last night?
+none | fr | - | - | Quelle est la loi française sur le divorce par consentement mutuel ?

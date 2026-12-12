@@ -681,7 +681,7 @@ function App() {
               </div>
 
               <div className="mla-about-foot">
-                <span>Mohammed Fakir · Lubabah Hamouch</span>
+                <span>Mohammed Fakir</span>
                 <span style={{ marginLeft: "auto" }}>
                   Corpus juridique marocain · FR / <span className="mla-ar" dir="rtl">العربية</span>
                 </span>

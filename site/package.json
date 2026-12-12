@@ -1,0 +1,1 @@
+{"name":"fasl-site","private":true,"type":"module","scripts":{"dev":"vite --port 5180","build":"vite build"},"devDependencies":{"vite":"^8.4.2"},"dependencies":{"@fontsource-variable/alexandria":"^5.3.1","@fontsource-variable/archivo":"^5.3.1","@fontsource-variable/noto-naskh-arabic":"^5.3.1","@fontsource/amiri":"^5.3.1","@fontsource/aref-ruqaa":"^5.3.1"}}
