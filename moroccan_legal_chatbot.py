@@ -981,7 +981,8 @@ Lois Connexes:
         ctx.history.append({
             "question": question,
             "response": response,
-            "sources": [doc["metadata"]["source"] for doc in relevant_docs[:3]]
+            "sources": [doc["metadata"]["source"] for doc in relevant_docs[:3]],
+            "structured_sources": self._structure_sources(relevant_docs)
         })
 
         return response
@@ -1019,6 +1020,54 @@ Pertinence: {doc['relevance_score']:.0%}
 """)
 
         return "\n".join(context_parts)
+
+    def get_last_sources(self, session_id: str = "default") -> List[Dict]:
+        """Structured citations from the most recent answer in a session."""
+        ctx = self.conversations.get(session_id)
+        if not ctx or not ctx.history:
+            return []
+        return ctx.history[-1].get("structured_sources", [])
+
+    # Filenames in the corpus map to these display names.
+    CORPUS_LABELS = {
+        "moudawana": "Moudawana",
+        "constitution": "Constitution",
+        "penal": "Code pénal",
+        "travail": "Code du travail",
+        "obligations": "D.O.C.",
+        "doc": "D.O.C.",
+        "commerce": "Code de commerce",
+        "famille": "Code de la famille",
+    }
+
+    @classmethod
+    def _pretty_source(cls, filename: str) -> str:
+        """Turn 'moudawana_2004_fr.pdf' into 'Moudawana'."""
+        stem = Path(filename).stem.lower()
+        for key, label in cls.CORPUS_LABELS.items():
+            if key in stem:
+                return label
+        return Path(filename).stem.replace("_", " ").title()
+
+    @classmethod
+    def _structure_sources(cls, docs: List[Dict]) -> List[Dict]:
+        """Citation records for API consumers, deduplicated per cited article."""
+        structured, seen = [], set()
+        for doc in docs:
+            meta = doc["metadata"]
+            article = meta.get("article", "")
+            key = (meta["source"], article)
+            if key in seen:
+                continue
+            seen.add(key)
+            structured.append({
+                "source": cls._pretty_source(meta["source"]),
+                "article": article,
+                "relevance": round(doc["relevance_score"], 4),
+            })
+            if len(structured) == 4:
+                break
+        return structured
 
     def _format_sources(self, docs: List[Dict]) -> str:
         """Format source citations"""

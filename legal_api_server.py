@@ -15,9 +15,16 @@ class ChatRequest(BaseModel):
     session_id: str = Field(default="web_session")
 
 
+class SourceCitation(BaseModel):
+    source: str
+    article: str = ""
+    relevance: float = 0.0
+
+
 class ChatResponse(BaseModel):
     answer: str
     session_id: str
+    sources: list[SourceCitation] = []
 
 
 class HealthResponse(BaseModel):
@@ -65,12 +72,24 @@ def health() -> HealthResponse:
     return HealthResponse(status="ok", service="moroccan-legal-assistant-api")
 
 
+SOURCES_MARKER = "=" * 60
+
+
+def strip_appended_blocks(answer: str) -> str:
+    """Drop the ASCII sources/disclaimer footers; they are served structurally."""
+    return answer.split(SOURCES_MARKER, 1)[0].rstrip()
+
+
 @app.post("/chat", response_model=ChatResponse)
 def chat(payload: ChatRequest) -> ChatResponse:
     try:
         assistant = get_chatbot()
         answer = assistant.chat(payload.message, payload.session_id)
-        return ChatResponse(answer=answer, session_id=payload.session_id)
+        return ChatResponse(
+            answer=strip_appended_blocks(answer),
+            session_id=payload.session_id,
+            sources=assistant.get_last_sources(payload.session_id),
+        )
     except Exception as exc:
         logger.error("Chat endpoint failed: %s", str(exc), exc_info=True)
         raise HTTPException(status_code=500, detail="Chat request failed")
