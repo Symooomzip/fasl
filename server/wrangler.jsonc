@@ -11,6 +11,6 @@
     "SITES": "https://fasl-maroc.vercel.app,http://localhost:5180",
     "A_DAY": "200",       // questions a day for everybody
     "EACH": "15",         // and for one visitor
-    "CLOUD_A_DAY": "70"   // of these, how many the AI of Cloudflare answers. The next ones go to the keys (see llm.js)
+    "CLOUD_A_DAY": "70"   // of these, how many the AI of Cloudflare may write when the keys cannot (see llm.js)
   }
 }

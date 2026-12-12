@@ -1,10 +1,10 @@
-// Who writes: the AI of Cloudflare first, then three free plans, each with its own key. A key that is missing is simply skipped.
+// Who writes: three free plans first, each with its own key, then the AI of Cloudflare, whose free allowance is kept for the search. A key that is missing is simply skipped.
 // The keys are secrets of the Worker (npx wrangler secret put GROQ_KEY), never in a file and never sent to the page.
 const CLOUD = { find: "@cf/google/gemma-4-26b-a4b-it", write: "@cf/google/gemma-4-26b-a4b-it", second: "@cf/openai/gpt-oss-120b" };
 const KEYS = [
   { name: "groq", key: "GROQ_KEY", url: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-120b", more: { reasoning_effort: "low" } },
   { name: "openrouter", key: "OPENROUTER_KEY", url: "https://openrouter.ai/api/v1/chat/completions", model: "google/gemma-4-31b-it:free", more: { models: ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free"], reasoning: { enabled: false } } },   // the first one is often crowded: OpenRouter then takes the second by itself
-  { name: "bazaarlink", key: "BAZAARLINK_KEY", url: "https://api.bazaarlink.ai/v1/chat/completions", model: "deepseek/deepseek-flash-free:free" },
+  { name: "gemini", key: "GEMINI_KEY", url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model: "gemini-3.5-flash-lite" },
 ];
 const PATIENCE = 20000;
 
@@ -13,7 +13,7 @@ export function json(text) { if (text && typeof text === "object") return text; 
 /** The AIs that can be asked now, in order. cloud: is there still room in the day's share of Cloudflare? */
 export function writers(env, cloud) {
   const keyed = KEYS.filter((k) => env[k.key]); if (env.ONLY) return keyed.filter((k) => k.name === env.ONLY).map((k) => k.name);
-  return [...(cloud || !keyed.length ? ["cloudflare"] : []), ...keyed.map((k) => k.name)];
+  return [...keyed.map((k) => k.name), ...(cloud || !keyed.length ? ["cloudflare"] : [])];
 }
 
 async function one(env, name, role, messages, limit) {

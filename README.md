@@ -55,12 +55,12 @@ When one is busy or has reached its free limit, the next one answers ([`server/l
 
 | Order | Service | Model |
 |---|---|---|
-| 1 | Cloudflare Workers AI | Gemma 4 26B, and gpt-oss 120B for a second try |
-| 2 | Groq | gpt-oss 120B |
-| 3 | OpenRouter | Gemma 4 31B, or Nemotron 3.5 Super when it is crowded |
-| 4 | BazaarLink | DeepSeek Flash |
+| 1 | Groq | gpt-oss 120B |
+| 2 | OpenRouter | Gemma 4 31B, or Nemotron 3.5 Super when it is crowded |
+| 3 | Google | Gemini 3.5 Flash-Lite |
+| 4 | Cloudflare Workers AI | Gemma 4 26B, and gpt-oss 120B for a second try |
 
-The search itself needs Cloudflare. When its free allowance is used up, the site says so and the laws stay readable. There is a limit of 200 questions a day for everybody and 15 for one visitor.
+Cloudflare writes last because the search needs it: only its free allowance makes the vectors. When that is used up, the site says so and the laws stay readable. There is a limit of 200 questions a day for everybody and 15 for one visitor.
 
 ## The laws
 
@@ -101,7 +101,7 @@ node --test tests/*.test.mjs                            # the tests that need no
 The other three AI services are optional. Each needs a key, saved as a secret of the Worker and never in this repository:
 
 ```bash
-npx wrangler secret put GROQ_KEY -c server/wrangler.jsonc         # same for OPENROUTER_KEY and BAZAARLINK_KEY
+npx wrangler secret put GROQ_KEY -c server/wrangler.jsonc         # same for OPENROUTER_KEY and GEMINI_KEY
 ```
 
 To put the site on Vercel, import this repository and choose `site` as the root directory.

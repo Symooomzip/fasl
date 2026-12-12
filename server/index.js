@@ -24,8 +24,8 @@ export function named_by(articles, name) { const t = String(name).replace(/[[\]]
 // the articles that an article sends to: "النسب المحددة في المادة 34"
 const sent = (x) => [...x.ar.join(" ").matchAll(/(?:المادة|الفصل)\s+(\d+(?:-\d+)*)(?!\s*من (?:القانون|قانون|الظهير|ظهير|مدونة|مجموعة))/g)].map((m) => m[1]).filter((n) => n !== x.n);
 
-export async function answer(env, q, lang, tell, cloud = true) {
-  const s = await open(env.ASSETS); const names = writers(env, cloud), by = [];
+export async function answer(env, q, lang, tell, cloud = true, by = []) {
+  const s = await open(env.ASSETS); const names = writers(env, cloud);
   const r = await ask(env, names, "find", REWRITE, q, 500), plan = r.out; let neurons = r.neurons; by.push(r.by);
   const laws = lawsNamed(plan.laws); await tell({ step: "laws", laws, ar: plan.ar ?? "", fr: plan.fr ?? "" });
   const { data } = await env.AI.run(VECTOR, { text: [q, plan.ar || q, plan.fr || q].map((t) => String(t).slice(0, 1200)), truncate_inputs: true });
@@ -46,7 +46,7 @@ export async function answer(env, q, lang, tell, cloud = true) {
   let best, turn = names;
   for (const role of laws.length ? ["write", "second"] : ["write"]) {       // nothing found in a law that covers the subject, or the main sentence thrown away: another AI looks once more
     let w; try { w = await ask(env, turn, role, ANSWER(lang), `ARTICLES\n\n${given}\n\nQUESTION\n${q}`, 1600); } catch (e) { if (best) break; throw e; }
-    const now = check(w.out); neurons += w.neurons; by.push(w.by); turn = w.by === "cloudflare" ? names : names.slice(names.indexOf(w.by) + 1);
+    const now = check(w.out); neurons += w.neurons; by.push(w.by); turn = w.by === "cloudflare" ? ["cloudflare"] : names.slice(names.indexOf(w.by) + 1);
     if (!best || now.whole || (!best.points.length && now.points.length)) best = { ...now, missing: now.missing || best?.missing || "", refused: [...(best?.refused ?? []), ...now.refused] };
     if (best.whole || !turn.length) break;
   }
@@ -61,8 +61,9 @@ export class Counter extends DurableObject {
   take(day, who, all, each) {
     const sql = this.ctx.storage.sql; sql.exec("DELETE FROM n WHERE day <> ?", day); const of = (w) => sql.exec("SELECT count FROM n WHERE day = ? AND who = ?", day, w).toArray()[0]?.count ?? 0;
     const n = of("all"); if (n >= all) return { no: "full" }; if (of(who) >= each) return { no: "enough" };
-    for (const w of ["all", who]) sql.exec("INSERT INTO n VALUES (?, ?, 1) ON CONFLICT (day, who) DO UPDATE SET count = count + 1", day, w); return { n };
+    for (const w of ["all", who]) sql.exec("INSERT INTO n VALUES (?, ?, 1) ON CONFLICT (day, who) DO UPDATE SET count = count + 1", day, w); return { cloud: of("cloud") };
   }
+  cloud(day) { this.ctx.storage.sql.exec("INSERT INTO n VALUES (?, 'cloud', 1) ON CONFLICT (day, who) DO UPDATE SET count = count + 1", day); }
 }
 async function visitor(request, day) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${day} fasl ${request.headers.get("cf-connecting-ip") ?? ""}`)); return [...new Uint8Array(h).slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
 
@@ -75,16 +76,17 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: { ...head, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } });
     if (request.method !== "POST") return new Response("POST a question", { status: 405, headers: head });
     const body = await request.json().catch(() => ({})), q = String(body.q ?? "").trim(); if (q.length < 4 || q.length > 400) return Response.json({ error: "length" }, { status: 400, headers: head });
-    let cloud = true;
+    let cloud = true, count; const by = [];
     if (!env.LAB) {
-      const day = new Date().toISOString().slice(0, 10), state = await env.COUNTER.get(env.COUNTER.idFromName("days")).take(day, await visitor(request, day), +env.A_DAY, +env.EACH);
+      const day = new Date().toISOString().slice(0, 10), counter = env.COUNTER.get(env.COUNTER.idFromName("days")), state = await counter.take(day, await visitor(request, day), +env.A_DAY, +env.EACH);
       if (state.no) return Response.json({ error: state.no }, { status: 429, headers: head });
-      cloud = state.n < +env.CLOUD_A_DAY;       // after that the free allowance is kept for the vectors, which only Cloudflare can make
+      cloud = state.cloud < +env.CLOUD_A_DAY; count = () => counter.cloud(day);       // after that the free allowance is kept for the vectors, which only Cloudflare can make
     }
     const { readable, writable } = new TransformStream(), w = writable.getWriter(), text = new TextEncoder(), tell = (o) => w.write(text.encode(JSON.stringify(o) + "\n"));
     ctx.waitUntil((async () => {
-      try { await tell(await answer(env.LAB && body.only ? { ...env, ONLY: body.only } : env, q, language(q), tell, cloud)); }
+      try { await tell(await answer(env.LAB && body.only ? { ...env, ONLY: body.only } : env, q, language(q), tell, cloud, by)); }
       catch (e) { console.error(e); await tell({ step: "error", error: e.full || /4006|allocation/i.test(String(e)) ? "full" : "broken", ...(env.LAB ? { why: String(e) } : {}) }).catch(() => {}); }
+      if (by.includes("cloudflare")) await count?.();
       await w.close().catch(() => {});
     })());
     return new Response(readable, { headers: { ...head, "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" } });

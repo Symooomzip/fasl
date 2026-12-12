@@ -1,4 +1,4 @@
-"""Asks the questions of questions.txt to a server started with --var LAB:1 and writes tests/<name>.json.   python tests/run.py <sets> <name> [groq, openrouter or bazaarlink: ask only that one]"""
+"""Asks the questions of questions.txt to a server started with --var LAB:1 and writes tests/<name>.json.   python tests/run.py <sets> <name> [groq, openrouter or gemini: ask only that one]"""
 import json, re, sys, time, urllib.request
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sets, name = sys.argv[1].split(","), sys.argv[2]; writer = sys.argv[3] if len(sys.argv) > 3 else None
