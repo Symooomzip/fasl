@@ -3,7 +3,7 @@ import { DurableObject } from "cloudflare:workers";
 import { open, read, find, search } from "./search.js";
 import { locate } from "./quote.js";
 import { unproved } from "./numbers.js";
-import { ask, writers } from "./llm.js";
+import { ask, writers } from "./llm.js"; import { openWords, searchWords } from "./words.js";
 import { REWRITE, ANSWER } from "./prompts.js";
 
 const VECTOR = "@cf/baai/bge-m3", GIVEN = 8, LONGEST = 1800;
@@ -14,6 +14,10 @@ const language = (q) => /[؀-ۿ]/.test(q) ? "ar" : /[àâçéèêëîïôûùœ]
 const NAMES = { constitution: /constitution|دستور/i, family: /famille|moudawana|family|أسرة|الاسرة/i, procedure: /proc[ée]dure p[ée]nale|criminal procedure|مسطرة/i, penal: /p[ée]nal|penal|criminal code|جنائي/i, labour: /travail|labou?r|شغل/i, contracts: /obligations|\bdoc\b|contrats|التزامات/i, commerce: /code de commerce|commercial code|تجارة/i, companies: /5[-.]96|soci[ée]t[ée]s|companies/i, shop_lease: /49[-.]16/, home_lease: /67[-.]12/ };
 function named(s, q) { const m = /(?:art(?:icle|\.)?|المادة|الفصل|فصل|مادة)\s*(\d+(?:-\d+)*)/i.exec(q), law = m && Object.keys(NAMES).find((l) => NAMES[l].test(q)); const i = law ? find(s, law, m[1]) : -1; return i < 0 ? [] : [i]; }
 
+/** The folders an AI names. It does not always use our exact names: "labour law", "criminal_procedure", "Code des obligations et des contrats". */
+const FOLDERS = [["procedure", /proc[eé]dur/i], ["shop_lease", /shop|commercial.?lease|49\.16/i], ["home_lease", /home|67\.12/i], ["constitution", /constit/i], ["family", /famil/i], ["penal", /penal|pénal|criminal/i], ["contracts", /contra|oblig/i], ["labour", /labou?r|travail/i], ["companies", /compan|soci[eé]t|5\.96/i], ["commerce", /commerc/i]];
+export const lawsNamed = (list) => [...new Set((Array.isArray(list) ? list : []).map((l) => FOLDERS.find(([, like]) => like.test(String(l)))?.[0]).filter(Boolean))];
+
 /** The article a point names: "family 171", "[family 171]", or only "171" when a single one of the given articles has that number. */
 export function named_by(articles, name) { const t = String(name).replace(/[[\]]/g, "").trim(), same = articles.filter((v) => String(v.n) === t); return articles.find((v) => v.id === t) ?? (same.length === 1 ? same[0] : undefined); }
 
@@ -23,9 +27,11 @@ const sent = (x) => [...x.ar.join(" ").matchAll(/(?:المادة|الفصل)\s+(
 export async function answer(env, q, lang, tell, cloud = true) {
   const s = await open(env.ASSETS); const names = writers(env, cloud), by = [];
   const r = await ask(env, names, "find", REWRITE, q, 500), plan = r.out; let neurons = r.neurons; by.push(r.by);
-  const laws = (Array.isArray(plan.laws) ? plan.laws : []).map((l) => String(l).toLowerCase()).filter((l) => s.laws.includes(l)); await tell({ step: "laws", laws, ar: plan.ar ?? "", fr: plan.fr ?? "" });
-  const { data } = await env.AI.run(VECTOR, { text: [q, plan.ar || q, plan.fr || q].map((t) => String(t).slice(0, 1200)), truncate_inputs: true });
-  const first = [...new Set([...named(s, q), ...search(s, data, laws, GIVEN + 2)])], more = [];
+  const laws = lawsNamed(plan.laws); await tell({ step: "laws", laws, ar: plan.ar ?? "", fr: plan.fr ?? "" });
+  const texts = [q, plan.ar || q, plan.fr || q].map((t) => String(t).slice(0, 1200)); let close, backup = Boolean(env.LAB && env.WORDS);
+  if (!backup) try { close = search(s, (await env.AI.run(VECTOR, { text: texts, truncate_inputs: true })).data, laws, GIVEN + 2); } catch (e) { backup = true; console.warn("search by words:", String(e).slice(0, 80)); }
+  if (backup) close = searchWords(s, await openWords(env.ASSETS), texts, laws, GIVEN + 2);
+  const first = [...new Set([...named(s, q), ...close])], more = [];
   for (const i of first.slice(0, 4)) for (const n of sent(read(s, i))) { const j = find(s, s.laws[s.law[i]], n); if (j >= 0 && !first.slice(0, GIVEN - 2).includes(j)) more.push(j); }
   const found = [...new Set([...first.slice(0, GIVEN - 2), ...more.slice(0, 3), ...first])].slice(0, GIVEN + 1), articles = found.map((i) => read(s, i)); await tell({ step: "articles", articles: articles.map(({ id, law, n }) => ({ id, law, n })) });
   const given = articles.map((x) => { const fr = lang !== "ar" && x.fr && !x.old; return `[${x.id}] ${TITLE[x.law]}. ${x[fr ? "place_fr" : "place"]?.at(-1) ?? ""}${fr || lang === "ar" ? "" : " (Arabic text: quote it in Arabic)"}\n${(fr ? x.fr : x.ar).join("\n").slice(0, LONGEST)}`; }).join("\n\n");
@@ -48,7 +54,7 @@ export async function answer(env, q, lang, tell, cloud = true) {
   }
   const { points, refused, missing } = best;
   const used = new Set(points.map((p) => p.id));
-  return { step: "answer", answered: points.length > 0, points, refused: refused.length, missing, articles: articles.filter((x) => used.has(x.id)), near: articles.filter((x) => !used.has(x.id)).slice(0, 4).map(({ id, law, n }) => ({ id, law, n })), lang, ...(env.LAB ? { neurons, by, refusedPoints: refused, all: articles.map((x) => x.id) } : {}) };
+  return { step: "answer", answered: points.length > 0, points, refused: refused.length, missing, articles: articles.filter((x) => used.has(x.id)), near: articles.filter((x) => !used.has(x.id)).slice(0, 4).map(({ id, law, n }) => ({ id, law, n })), lang, ...(env.LAB ? { neurons, by, backup, refusedPoints: refused, all: articles.map((x) => x.id) } : {}) };
 }
 
 /** Counts the questions of the day, so that the free allowance is shared. Keeps no question and no address. */
