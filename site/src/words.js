@@ -34,9 +34,9 @@ export const IDEAS = {
 
 export const WORDS = {
   fr: {
-    title: "Fasl, la loi marocaine article par article", how: "Textes et limites", head: "Que dit la loi marocaine ?", sub: "Posez votre question. Fasl ouvre le bon article et surligne les mots qui répondent.",
-    field: "Votre question", hint: "Écrivez votre question, avec vos mots", ask: "Ouvrir le dossier", info: "Fasl informe sur la loi. Ce n'est pas un avocat.", try: "Quatre questions pour commencer", drawer: "Les dix textes", count: (n) => `${n} articles`,
-    s1: "Je cherche le bon dossier", s2: "Je relis les articles", s3: "Je vérifie chaque citation, mot par mot", article: (n) => `Article ${n}`, stamp: ["citation vérifiée", "mot pour mot"], answer: "La réponse", missing: "Ce que ces articles ne disent pas",
+    title: "Fasl, la loi marocaine article par article", how: "Textes et limites", head: "Que dit la loi marocaine ?", sub: "Fasl est un assistant IA. Posez votre question : il ouvre le bon article et surligne les mots qui répondent.",
+    field: "Posez votre question à l'IA", hint: "Écrivez votre question, avec vos mots", ask: "Demander à l'IA", info: "C'est une IA, pas un avocat. Elle peut se tromper.", try: "Quatre questions pour commencer", drawer: "Les dix textes", count: (n) => `${n} articles`,
+    s1: "Je cherche le bon dossier", s2: "Je relis les articles", s3: "Je vérifie chaque citation, mot par mot", article: (n) => `Article ${n}`, stamp: ["citation vérifiée", "mot pour mot"], answer: "La réponse de l'IA", missing: "Ce que ces articles ne disent pas",
     thrown: (n) => n === 1 ? "Une phrase de l'IA a été écartée : sa citation ou ses chiffres n'étaient pas dans la loi." : `${n} phrases de l'IA ont été écartées : leur citation ou leurs chiffres n'étaient pas dans la loi.`,
     none: "Aucun des dix textes ne répond", noneSub: "Plutôt que d'inventer, Fasl s'arrête là.", near: "Les articles les plus proches", again: "Poser une autre question", seen: "Réponse enregistrée, relue avant publication.", live: "Rédigé par une IA à partir des articles affichés. Lisez l'article avant de décider.", lawyer: "Pour votre cas précis, voyez un avocat.",
     ar: "العربية", fr: "Français", old: "Traduction plus ancienne que le texte arabe : les chiffres peuvent avoir changé. Le texte arabe fait foi.", auth: "Le texte arabe fait foi.", version: (d) => `Version du ${d}`, pdf: (p) => p ? `Texte officiel, page ${p}` : "Texte officiel", read: "Lire dans le dossier",
@@ -49,9 +49,9 @@ export const WORDS = {
     },
   },
   ar: {
-    title: "فصل، القانون المغربي مادة بمادة", how: "النصوص وحدودها", head: "ماذا يقول القانون المغربي؟", sub: "اطرح سؤالك. يفتح «فصل» المادة المناسبة ويُبرز الكلمات التي تجيب.",
-    field: "سؤالك", hint: "اكتب سؤالك بكلماتك", ask: "افتح الملف", info: "«فصل» يشرح القانون، وليس محاميا.", try: "أربعة أسئلة للبداية", drawer: "النصوص العشرة", count: (n) => `${n} مادة`,
-    s1: "أبحث عن الملف المناسب", s2: "أقرأ المواد", s3: "أتحقق من كل اقتباس، كلمة بكلمة", article: (n) => `المادة ${n}`, stamp: ["اقتباس مطابق", "كلمة بكلمة"], answer: "الجواب", missing: "ما لا تقوله هذه المواد",
+    title: "فصل، القانون المغربي مادة بمادة", how: "النصوص وحدودها", head: "ماذا يقول القانون المغربي؟", sub: "«فصل» مساعد بالذكاء الاصطناعي. اطرح سؤالك، فيفتح المادة المناسبة ويُبرز الكلمات التي تجيب.",
+    field: "اطرح سؤالك على الذكاء الاصطناعي", hint: "اكتب سؤالك بكلماتك", ask: "اسأل الذكاء الاصطناعي", info: "هذا ذكاء اصطناعي وليس محاميا، وقد يخطئ.", try: "أربعة أسئلة للبداية", drawer: "النصوص العشرة", count: (n) => `${n} مادة`,
+    s1: "أبحث عن الملف المناسب", s2: "أقرأ المواد", s3: "أتحقق من كل اقتباس، كلمة بكلمة", article: (n) => `المادة ${n}`, stamp: ["اقتباس مطابق", "كلمة بكلمة"], answer: "جواب الذكاء الاصطناعي", missing: "ما لا تقوله هذه المواد",
     thrown: (n) => n === 1 ? "حُذفت جملة من جواب الذكاء الاصطناعي: اقتباسها أو أرقامها غير موجودة في القانون." : `حُذفت جمل من جواب الذكاء الاصطناعي (${n}): اقتباسها أو أرقامها غير موجودة في القانون.`,
     none: "لا جواب في النصوص العشرة", noneSub: "«فصل» يتوقف هنا بدل أن يخترع جوابا.", near: "أقرب المواد", again: "اطرح سؤالا آخر", seen: "جواب محفوظ، تمت مراجعته قبل النشر.", live: "كتبه ذكاء اصطناعي انطلاقا من المواد المعروضة. اقرأ المادة قبل أن تقرر.", lawyer: "لحالتك الخاصة، استشر محاميا.",
     ar: "العربية", fr: "Français", old: "الترجمة أقدم من النص العربي: قد تكون الأرقام تغيرت. النص العربي هو المعتمد.", auth: "النص العربي هو المعتمد.", version: (d) => `صيغة ${d}`, pdf: (p) => p ? `النص الرسمي، صفحة ${p}` : "النص الرسمي", read: "اقرأها في الملف",
@@ -64,9 +64,9 @@ export const WORDS = {
     },
   },
   en: {
-    title: "Fasl, Moroccan law article by article", how: "Texts and limits", head: "What does Moroccan law say?", sub: "Ask your question. Fasl opens the right article and highlights the words that answer it.",
-    field: "Your question", hint: "Write your question in your own words", ask: "Open the file", info: "Fasl explains the law. It is not a lawyer.", try: "Four questions to start with", drawer: "The ten texts", count: (n) => `${n} articles`,
-    s1: "Looking for the right folder", s2: "Reading the articles", s3: "Checking every quote, word by word", article: (n) => `Article ${n}`, stamp: ["quote checked", "word for word"], answer: "The answer", missing: "What these articles do not say",
+    title: "Fasl, Moroccan law article by article", how: "Texts and limits", head: "What does Moroccan law say?", sub: "Fasl is an AI assistant. Ask your question: it opens the right article and highlights the words that answer it.",
+    field: "Ask the AI your question", hint: "Write your question in your own words", ask: "Ask the AI", info: "This is an AI, not a lawyer. It can make mistakes.", try: "Four questions to start with", drawer: "The ten texts", count: (n) => `${n} articles`,
+    s1: "Looking for the right folder", s2: "Reading the articles", s3: "Checking every quote, word by word", article: (n) => `Article ${n}`, stamp: ["quote checked", "word for word"], answer: "The AI's answer", missing: "What these articles do not say",
     thrown: (n) => n === 1 ? "One sentence of the AI was thrown away: its quote or its numbers were not in the law." : `${n} sentences of the AI were thrown away: their quote or their numbers were not in the law.`,
     none: "None of the ten texts answers this", noneSub: "Fasl stops here instead of making something up.", near: "The closest articles", again: "Ask another question", seen: "Saved answer, read before it was published.", live: "Written by an AI from the articles shown here. Read the article before you decide.", lawyer: "For your own case, see a lawyer.",
     ar: "العربية", fr: "Français", old: "This translation is older than the Arabic text: the figures may have changed. The Arabic text is the law.", auth: "The Arabic text is the law.", version: (d) => `Version of ${d}`, pdf: (p) => p ? `Official text, page ${p}` : "Official text", read: "Read it in the folder",

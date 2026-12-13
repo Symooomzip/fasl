@@ -2,13 +2,13 @@
 
 **Ask a question about Moroccan law. Get the article that answers it, with the exact words highlighted.**
 
-Fasl works in French, Arabic, Darija and English. It reads ten official laws, more than 5,000 articles. If the answer is not in them, it says so.
+Fasl is an AI assistant that works in French, Arabic, Darija and English. It reads ten official laws, more than 5,000 articles. If the answer is not in them, it says so.
 
 **[Open Fasl: fasl-maroc.vercel.app](https://fasl-maroc.vercel.app)**
 
 ![The first page of Fasl: a sheet of paper for the question, four sticky notes with suggested questions, and the laws as coloured folders](docs/home.png)
 
-*Fasl explains the law. It is not a lawyer.*
+*Fasl is an AI, not a lawyer. It can make mistakes, and the page says so next to the question.*
 
 ## The idea: do not trust the AI, check it
 
@@ -29,7 +29,7 @@ A sentence that fails is thrown away, and the page says so. The second check exi
 | The answer quotes the expected article | **30 / 34** |
 | Fasl stays silent when its laws have no answer | **8 / 8** |
 
-These are the results of the first run, with the AI of Cloudflare. The mistakes were then used to correct Fasl, so a new run would not be a fair exam any more. The expected articles were chosen by the author, not by a lawyer. You can read [the questions](tests/questions.txt) and [the answers](tests/exam.json).
+These are the results of the first run, with the AI of Cloudflare writing the answers. Groq now writes first, and that order has not taken the exam yet. The mistakes were then used to correct Fasl, so a new run would not be a fair exam any more. The expected articles were chosen by the author, not by a lawyer. You can read [the questions](tests/questions.txt) and [the answers](tests/exam.json).
 
 ## How it works
 
